@@ -7,39 +7,49 @@ lessons = [
     {
         "id": 1,
         "title": "Introduction",
-        "content": """Programming is the process of writing instructions that a computer can understand and execute.
+        "content": """Programming is the process of writing a set of instructions that a computer can understand and execute to perform specific tasks.
 
-It allows humans to communicate with machines using logical, step-by-step commands.
+It allows humans to communicate with machines using logical and structured commands. Through programming, we can build applications, automate processes, analyze data, and solve real-world problems.
 
-Through programming, users can automate tasks, build applications, and solve complex problems.
+Programming is everywhere—inside websites, mobile apps, games, robots, and even the systems that power cars and appliances. It is the foundation of modern technology.
 
-It is the foundation of modern technology, used in websites, mobile apps, games, and even artificial intelligence.
+Python is one of the most beginner-friendly programming languages. Its simple and readable syntax allows beginners to focus more on logic rather than memorizing complex rules.
 
-Python is one of the most beginner-friendly languages because of its simple and readable syntax.
+For example:
+print("Hello, world!")
 
-It focuses on clarity and logic, making it easier for beginners to write correct programs and understand errors.
+This line tells Python to display the text Hello, world! on the screen. From that single line, you are already communicating with your computer.
 
-In this lesson, you will learn the basic idea of programming, why it matters, and how Python can help you create programs that perform meaningful tasks. Think of programming as a way to tell the computer exactly what to do, step by step."""
+In this lesson, you will learn:
+- What programming is and why it matters.
+- How computers follow instructions step by step.
+- Why Python is an ideal language for beginners.
+
+Think of programming as giving step-by-step directions to a computer. The clearer your directions, the better your results."""
     },
+
     {
         "id": 2,
         "title": "What is Programming",
-        "content": """Programming is the act of designing and implementing a sequence of instructions to accomplish a specific goal.
+        "content": """Programming is the act of designing and writing a sequence of instructions that tell a computer how to accomplish a goal.
 
-Each instruction is a command that the computer will follow exactly.
+Each instruction is called a statement. Python reads and executes these statements from top to bottom.
 
-In Python, these instructions are called statements, and they can perform actions such as:
+Example:
+print("I love Python!")
+print("It is easy to learn.")
 
-- Displaying text or numbers
-- Storing data in variables
-- Performing calculations
+Python executes these lines one after another, just like following steps in a recipe.
+
+Common types of instructions include:
+- Displaying information with print()
+- Performing mathematical operations
 - Making decisions using conditions
+- Storing information in variables
 
-Programming forms the backbone of modern technology, from simple scripts to complex applications.
+Programming teaches logical thinking and problem-solving. Every program you write starts by identifying a goal, breaking it down into smaller steps, and writing code that performs each one.
 
-By learning programming, you develop problem-solving skills and logical thinking, which are useful both in computing and everyday life.
-
-This lesson focuses on understanding what a program is, how Python interprets instructions, and the importance of structured thinking in programming."""
+In this lesson, you will learn how Python interprets and executes instructions, and why clear, structured thinking is essential for writing good code."""
     },
     {
         "id": 3,
@@ -250,82 +260,82 @@ lesson_scores = {lesson["id"]: None for lesson in lessons}
 window = tk.Tk()
 window.title("Python Interactive Tutorial")
 window.geometry("1920x1080")
-window.config(bg="#3bb8c5")
+window.config(bg="#1B263B")
 icon = PhotoImage(file='logo.png')
 window.iconphoto(True, icon)
-left_frame = tk.Frame(window, bg="#3bb8c5", width=300)
+left_frame = tk.Frame(window, bg="#1B263B", width=300)
 left_frame.pack(side="left", fill="y")
 
 
 # Hover functions for the buttons ez
 def on_enter(e):
-    e.widget['bg'] = '#52ab98'
-
+    e.widget['bg'] = '#778DA9'
 
 def on_leave(e):
-    e.widget['bg'] = '#c8e3e8'
+    e.widget['bg'] = '#415A77'
 
 
 # Prelims
-tk.Label(left_frame, text="📘 Prelim Lessons", bg="#3bb8c5", fg="white", font=("Sans-serif", 18, "bold")).pack(pady=5)
+tk.Label(left_frame, text="📘 Prelim Lessons", bg="#1B263B", fg="#4DA8DA", font=("Sans-serif", 18, "bold")).pack(pady=5)
 for lesson in lessons[:6]:
     btn = tk.Button(left_frame, text=f"{lesson['id']}. {lesson['title']}", width=28, anchor="w",
-                    bg="#c8e3e8", font=("Sans-serif", 12, "bold"),
-                    activebackground="#52ab98", command=lambda x=lesson: show_lesson(x))
+                    bg="#415A77", fg="#E0E1DD" , font=("Sans-serif", 12, "bold"),
+                    activebackground="#778DA9", command=lambda x=lesson: show_lesson(x))
     btn.pack(pady=3, padx=15)
     btn.bind("<Enter>", on_enter)
     btn.bind("<Leave>", on_leave)
 
 # Midterms
-tk.Label(left_frame, text="📘 Midterm Lessons", bg="#3bb8c5", fg="white", font=("Sans-serif", 18, "bold")).pack(pady=5)
+tk.Label(left_frame, text="📘 Midterm Lessons", bg="#1B263B", fg="#4DA8DA", font=("Sans-serif", 18, "bold")).pack(pady=5)
 for lesson in lessons[6:9]:
     btn = tk.Button(left_frame, text=f"{lesson['id']}. {lesson['title']}", width=28, anchor="w",
-                    bg="#c8e3e8", font=("Sans-serif", 12, "bold"),
-                    activebackground="#52ab98", command=lambda x=lesson: show_lesson(x))
+                    bg="#415A77", fg="#E0E1DD" ,font=("Sans-serif", 12, "bold"),
+                    activebackground="#778DA9", command=lambda x=lesson: show_lesson(x))
     btn.pack(pady=3, padx=15)
     btn.bind("<Enter>", on_enter)
     btn.bind("<Leave>", on_leave)
 
 # Finals
-tk.Label(left_frame, text="📘 Final Lesson", bg="#3bb8c5", fg="white", font=("Sans-serif", 18, "bold")).pack(pady=5)
+tk.Label(left_frame, text="📘 Final Lesson", bg="#1B263B", fg="#4DA8DA", font=("Sans-serif", 18, "bold")).pack(pady=5)
 btn = tk.Button(left_frame, text=f"10. Looping", width=28, anchor="w",
-                bg="#c8e3e8", font=("Sans-serif", 12, "bold"),
-                activebackground="#52ab98", command=lambda: show_lesson(lessons[9]))
+                bg="#415A77",fg="#E0E1DD" , font=("Sans-serif", 12, "bold"),
+                activebackground="#778DA9", command=lambda: show_lesson(lessons[9]))
 btn.pack(pady=3, padx=15)
 btn.bind("<Enter>", on_enter)
 btn.bind("<Leave>", on_leave)
 
 
 def exit_program():
-    from tkinter import messagebox
     answer = messagebox.askyesno("Exit Confirmation", "Thank You For Learning with Us!\n\nDo you want to exit?")
     if answer:
         window.destroy()
 
 
-tk.Button(left_frame, text="Exit", width=30, bg="#f05454", fg="white",
-          font=("Sans-serif", 11, "bold"),
-          command=exit_program)
+tk.Button(left_frame, text="Exit", width=24, bg="#E63946", fg="white",
+          font=("Sans-serif", 12, "bold"),
+          command=lambda: exit_program()).pack(pady=12, padx=30)
 
 # Right Frame
-right_frame = tk.Frame(window, bg="#3a8fc5")
+right_frame = tk.Frame(window, bg="#1B263B")
 right_frame.pack(side="right", expand=True, fill="both")
 
-right_title = tk.Label(right_frame, text="Select a Lesson", font=("Sans-serif", 32, "bold"), bg="#3a8fc5", fg="#bf9b30")
+right_title = tk.Label(right_frame, text="Select a Lesson", font=("Sans-serif", 32, "bold"), bg="#1B263B", fg="#bf9b30")
 right_title.pack(pady=20)
 
 right_content = tk.Message(right_frame, text="Click a lesson on the left to view its contents.", width=800,
-                           font=("Sans-serif", 16), bg="#3a8fc5", fg="#ffbf00", justify="left")
+                           font=("Sans-serif", 16), bg="#1B263B", fg="#ffbf00", justify="left")
 right_content.pack(pady=10)
 
-score_label = tk.Label(right_frame, text="", font=("Sans-serif", 16, "bold"), bg="#3a8fc5", fg="#ffbf00")
+score_label = tk.Label(right_frame, text="", font=("Sans-serif", 16, "bold"), bg="#1B263B", fg="#ffbf00")
 score_label.pack(pady=10)
 
-button_frame = tk.Frame(right_frame, bg="#3a8fc5")
+button_frame = tk.Frame(right_frame, bg="#1B263B")
 button_frame.pack(pady=20)
 
 
 # some Funcs
+
+# this is for left frame brodie
 def show_lesson(lesson):
     right_title.config(text=f"Lesson {lesson['id']}: {lesson['title']}")
     right_content.config(text=lesson["content"])
@@ -335,12 +345,11 @@ def show_lesson(lesson):
     for widget in button_frame.winfo_children():
         widget.destroy()
 
-    # Add quiz button for lessons 3–10
     if lesson["id"] >= 3:
-        tk.Button(button_frame, text="Take Test", bg="#52ab98", fg="white", font=("Sans-serif", 16, "bold"),
+        tk.Button(button_frame, text="Take Test", bg="#1B263B", fg="#E0E1DD", font=("Sans-serif", 16, "bold"),
                   command=lambda: start_quiz(lesson["id"])).pack(side="left", padx=10)
 
-    tk.Button(button_frame, text="Back to Menu", bg="#d6e6f2", font=("Sans-serif", 16),
+    tk.Button(button_frame, text="Back to Menu", bg="#1B263B",fg="#E0E1DD", font=("Sans-serif", 16),
               command=show_lesson_menu).pack(side="left", padx=10)
 
 
@@ -348,8 +357,8 @@ def show_lesson_menu():
     right_title.config(text="Select a Lesson")
     right_content.config(text="Click a lesson on the left to view its contents.")
     score_label.config(text="")
-    for widget in button_frame.winfo_children():
-        widget.destroy()
+    for x in button_frame.winfo_children():
+        x.destroy()
 
 
 def start_quiz(lesson_id):
