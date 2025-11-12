@@ -137,7 +137,7 @@ The input() function makes programs interactive, allowing users to provide infor
     },
     {
         "id": 8,
-        "title": "f-string",
+        "title": "F-string",
         "content": """An f-string (formatted string literal) allows you to include variables directly inside text output.
 
 Syntax:
@@ -261,6 +261,7 @@ window = tk.Tk()
 window.title("Python Interactive Tutorial")
 window.geometry("1920x1080")
 window.config(bg="#1B263B")
+
 icon = PhotoImage(file='logo.png')
 window.iconphoto(True, icon)
 left_frame = tk.Frame(window, bg="#1B263B", width=300)
@@ -330,7 +331,7 @@ score_label = tk.Label(right_frame, text="", font=("Sans-serif", 16, "bold"), bg
 score_label.pack(pady=10)
 
 button_frame = tk.Frame(right_frame, bg="#1B263B")
-button_frame.pack(pady=20)
+button_frame.pack(pady=3, padx=15)
 
 
 # some Funcs
@@ -349,6 +350,7 @@ def show_lesson(lesson):
         tk.Button(button_frame, text="Take Test", bg="#1B263B", fg="#E0E1DD", font=("Sans-serif", 16, "bold"),
                   command=lambda: start_quiz(lesson["id"])).pack(side="left", padx=10)
 
+
     tk.Button(button_frame, text="Back to Menu", bg="#1B263B",fg="#E0E1DD", font=("Sans-serif", 16),
               command=show_lesson_menu).pack(side="left", padx=10)
 
@@ -364,8 +366,8 @@ def show_lesson_menu():
 def start_quiz(lesson_id):
     quiz_window = tk.Toplevel(window)
     quiz_window.title(f"Lesson {lesson_id} Quiz")
-    quiz_window.geometry("500x400")
-    quiz_window.config(bg="white")
+    quiz_window.geometry("600x450")
+    quiz_window.config(bg="#1B263B")
 
     quiz_data = random.sample(quizzes[lesson_id], len(quizzes[lesson_id]))
     question_index = [0]
@@ -380,12 +382,12 @@ def start_quiz(lesson_id):
             widget.destroy()
 
         tk.Label(quiz_window, text=f"Question {question_index[0] + 1} of {len(quiz_data)}",
-                 font=("Sans-serif", 14, "bold"), bg="white").pack(pady=5)
-        tk.Label(quiz_window, text=q, font=("Sans-serif", 12), bg="white", wraplength=400, justify="left").pack(pady=10)
+                 font=("Sans-serif", 14, "bold"), bg="#1B263B",fg="#E0E1DD").pack(pady=5)
+        tk.Label(quiz_window, text=q, font=("Sans-serif", 12), bg="#1B263B",fg="#E0E1DD", wraplength=400, justify="left").pack(pady=10)
 
         for opt in options:
             tk.Radiobutton(quiz_window, text=opt, variable=answer_var, value=opt,
-                           font=("Sans-serif", 12), bg="white").pack(anchor="w", padx=40)
+                           font=("Sans-serif", 12), bg="#1B263B",fg="#E0E1DD").pack(anchor="w", padx=40)
 
         def submit():
             if answer_var.get() == "":
@@ -402,7 +404,7 @@ def start_quiz(lesson_id):
                 quiz_window.destroy()
                 show_lesson(next(l for l in lessons if l["id"] == lesson_id))
 
-        tk.Button(quiz_window, text="Submit", bg="#52ab98", fg="white",
+        tk.Button(quiz_window, text="Submit", bg="#1B263B",fg="#E0E1DD",
                   font=("Sans-serif", 12, "bold"), command=submit).pack(pady=20)
 
     show_question()
